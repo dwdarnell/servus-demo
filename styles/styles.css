@@ -324,86 +324,134 @@ main .section.highlight {
   padding: 40px 0;
 }
 /* ===== PASTE THIS BLOCK AT THE BOTTOM of styles/styles.css (delete the earlier Servus blocks first) ===== */
-/* Servus Credit Union demo theme v3 - from servus.ca scrape and preview screenshots, 2026-12-16. Demo use only. */
+/* Servus Credit Union demo theme v6 - values from servus.ca index.css and servuscustom.css. Demo use only. */
 :root {
   --background-color: #fff;
   --light-color: #f3f3f3;
-  --dark-color: #4e5859;
+  --dark-color: #5a5a5a;
   --text-color: #4e5859;
   --link-color: #0072bc;
-  --link-hover-color: #005a96;
+  --link-hover-color: #0091ef;
   --brand-primary: #0072bc;
-  --brand-primary-dark: #005a96;
-  --brand-green: #71bf44;
-  --brand-green-dark: #5aa032;
-  --body-font-family: roboto, roboto-fallback, arial, sans-serif;
-  --heading-font-family: roboto, roboto-fallback, arial, sans-serif;
+  --brand-primary-hover: #0091ef;
+  --brand-light-blue: #2089cf;
+  --brand-gray: #5a5a5a;
+  --brand-green: #72bf44;
+  --brand-green-dark: #5ea336;
+  --body-font-family: roboto, roboto-fallback, arial, 'Helvetica Neue', helvetica, sans-serif;
+  --heading-font-family: roboto, roboto-fallback, arial, 'Helvetica Neue', helvetica, sans-serif;
+  --body-font-size-m: 16px;
+  --body-font-size-s: 16px;
 }
 
-body { background-color: var(--background-color); color: var(--text-color); font-size: 16px; line-height: 1.6; }
+body { background-color: #fff; color: var(--text-color); font-size: 16px; line-height: 1.5; }
+main a:any-link { color: var(--brand-primary); }
+main a:hover { color: var(--brand-light-blue); text-decoration: none; }
 
-/* headings: Servus blue, regular weight */
-main h1, main h2, main h3, main h4 { color: var(--brand-primary); font-family: var(--heading-font-family); font-weight: 400; line-height: 1.3; }
-main h1 { font-size: 32px; margin: 0 0 16px; }
-main h2 { font-size: 28px; text-align: center; margin: 0 0 32px; }
-main h3 { font-size: 20px; margin: 0 0 8px; }
-main .columns h1, main .columns h2 { text-align: left; }
+/* type scale (servus.ca): h1 3.5rem bold, h2 2rem light, h3 1.25rem, all blue */
+main h1, main h2, main h3, main h4 { color: var(--brand-primary); font-family: var(--heading-font-family); line-height: 1.25; }
+main h1 { font-size: 36px; font-weight: 700; margin: 0 0 24px; }
+main h2 { font-size: 30px; font-weight: 400; text-align: center; margin: 0 0 40px; }
+main h3 { font-size: 22px; font-weight: 400; margin: 0 0 8px; }
+@media (width >= 768px) { main h1 { font-size: 56px; } }
+main .columns h2 { font-size: 30px; font-weight: 400; text-align: left; margin: 0 0 12px; }
+main .columns h1 { text-align: left; }
+main p { line-height: 1.5; }
 
-/* roomier sections like servus.ca */
-main .section > div { max-width: 1100px; }
-main > .section { padding: 24px 0; }
+/* sections: 80rem max, generous vertical space */
+main .section > div { max-width: 1280px; padding: 0 32px; }
+main > .section { padding: 32px 0; margin: 0; }
+main > .section:first-of-type { padding-top: 48px; }
 
-/* header / nav */
-header .nav-wrapper { background-color: #fff; border-bottom: 1px solid #e3e3e3; }
-header nav, header nav a:any-link { color: var(--brand-primary); font-family: var(--body-font-family); }
-header nav .nav-brand img { max-height: 44px; width: auto; }
-header nav .nav-tools a:any-link { font-size: 13px; text-transform: uppercase; letter-spacing: .02em; color: var(--dark-color); }
-header nav .nav-tools p:last-child a:any-link {
-  background-color: var(--brand-green); color: #fff; border-radius: 999px; padding: 10px 28px;
-  font-size: 16px; text-transform: none; font-weight: 500; display: inline-block;
-}
-header nav .nav-tools p:last-child a:hover { background-color: var(--brand-green-dark); }
-
-/* buttons: blue pills */
+/* buttons: blue pill, 15px 30px, hover #0091ef; italic link = ghost pill */
 main a.button:any-link, main button {
-  background-color: var(--brand-primary); color: #fff; border: 2px solid var(--brand-primary);
-  border-radius: 999px; font-family: var(--body-font-family); font-weight: 500; padding: 10px 28px; font-size: 16px;
+  background-color: var(--brand-primary); color: #fff; border: 2px solid transparent;
+  border-radius: 50px; font-family: var(--body-font-family); font-weight: 400; padding: 15px 30px; font-size: 16px; line-height: 1;
+  transition: .25s ease; margin: 0;
 }
-main a.button:hover, main a.button:focus, main button:hover { background-color: var(--brand-primary-dark); border-color: var(--brand-primary-dark); color: #fff; }
-main a.button.secondary { background-color: transparent; color: var(--brand-primary); }
-main a.button.secondary:hover { background-color: var(--brand-primary); color: #fff; }
+main a.button:hover, main a.button:focus, main button:hover { background-color: var(--brand-primary-hover); border-color: transparent; color: #fff; }
+main a.button.secondary:any-link { background-color: transparent; border-color: var(--brand-primary); color: var(--brand-primary); }
+main a.button.secondary:hover { background-color: rgb(0 114 188 / 15%); border-color: var(--brand-primary-hover); color: var(--brand-primary-hover); }
+main p.button-container { margin: 24px 0 0; display: inline-block; margin-right: 16px; }
 
-/* columns: picture beside text, rounded image */
-main .columns > div { align-items: center; gap: 48px; }
-main .columns img { border-radius: 16px; width: 100%; height: auto; }
-main .columns .button-container { margin-top: 24px; }
+/* feature block = boilerplate columns: image + text, 50/50, image fills its half */
+main .columns > div { align-items: center; gap: 32px; }
+@media (width >= 900px) { main .columns > div { gap: 64px; } main .columns > div > div { flex: 1; } }
+main .columns img { border-radius: 0; width: 100%; height: auto; }
+main .columns > div > div:not(.columns-img-col) { padding: 8px 0; }
 
-/* default cards: flat white tiles */
+/* default cards */
 main .cards > ul { gap: 24px; }
-main .cards > ul > li { border: none; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 2px 12px rgb(0 0 0 / 10%); }
-main .cards .cards-card-body { padding: 16px 20px 24px; }
-main .cards .cards-card-body h3 { color: var(--brand-primary); }
-main .cards .cards-card-body p { margin: 8px 0; }
-main .cards .cards-card-body a:any-link { color: var(--brand-primary); font-weight: 500; }
+main .cards > ul > li { border: none; border-radius: 0; background: #fff; box-shadow: none; }
+main .cards .cards-card-body { margin: 16px 0 0; }
+main .cards .cards-card-body h3 { color: var(--brand-primary); font-size: 22px; }
+main .cards .cards-card-body p { margin: 8px 0; font-size: 16px; color: var(--brand-gray); }
+main .cards .cards-card-body a:any-link { color: var(--brand-primary); }
 main .cards .cards-card-image img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
 
-/* "feature" section (Are you living your best Servus life?): icon-style rows, no box, two columns */
-main .section.feature .cards > ul { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 40px 56px; }
-main .section.feature .cards > ul > li { display: flex; flex-direction: row; align-items: flex-start; gap: 24px; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+/* feature list (Are you living your best Servus life?): 2-up, 120px icon beside text, no box */
+main .section.feature .cards > ul { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 32px 24px; }
+main .section.feature .cards > ul > li { display: flex; flex-direction: row; align-items: flex-start; gap: 16px; padding: 24px 20px 24px 0; background: none; }
 main .section.feature .cards .cards-card-image { flex: 0 0 120px; }
-main .section.feature .cards .cards-card-image img { width: 120px; height: 120px; aspect-ratio: 1; border-radius: 16px; }
-main .section.feature .cards .cards-card-body { padding: 0; }
-main .section.feature .cards .cards-card-body h3 { font-size: 18px; }
-main .section.feature .cards .cards-card-body p { font-size: 15px; }
-main .section.feature .cards .cards-card-body p:last-child a { font-weight: 500; }
-@media (width < 600px) { main .section.feature .cards > ul { grid-template-columns: 1fr; } }
+main .section.feature .cards .cards-card-image img { width: 120px; height: 120px; aspect-ratio: 1; object-fit: contain; border-radius: 0; }
+main .section.feature .cards .cards-card-body { margin: 0; }
+main .section.feature .cards .cards-card-body h3 { font-size: 22px; color: var(--brand-primary); }
+main .section.feature .cards .cards-card-body p { font-size: 16px; line-height: 1.5; margin: 4px 0; }
+main .section.feature .cards .cards-card-body p:last-child a:any-link { color: var(--brand-primary); text-decoration: underline; }
+@media (width < 600px) { main .section.feature .cards > ul { grid-template-columns: 1fr; } main .section.feature .cards > ul > li { flex-direction: column; } }
 
-/* dark section ("I need expert advice about...") */
-main .section.dark { background-color: var(--brand-primary); color: #fff; padding: 40px 0; }
+/* dark blue full-bleed section (I need expert advice about...) */
+main .section.dark { background-color: var(--brand-primary); color: #fff; padding: 48px 0; }
 main .section.dark h2, main .section.dark h3, main .section.dark p, main .section.dark a:any-link { color: #fff; }
-main .section.dark .cards > ul > li { background: rgb(255 255 255 / 12%); box-shadow: none; }
+main .section.dark h2 { font-size: 30px; }
+main .section.dark .cards > ul { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+main .section.dark .cards > ul > li { background: none; text-align: center; padding: 24px 20px; }
+main .section.dark .cards .cards-card-image { display: flex; justify-content: center; }
+main .section.dark .cards .cards-card-image img { width: 120px; height: 120px; aspect-ratio: 1; object-fit: contain; border-radius: 0; }
+main .section.dark .cards .cards-card-body h3 { font-size: 22px; margin-top: 8px; }
+main .section.dark .cards .cards-card-body p:last-child a:any-link { font-size: 16px; }
+main .section.dark .cards .cards-card-body p:last-child a::after { content: '\203A'; font-size: 20px; margin-left: 8px; }
+main .section.dark .cards .cards-card-body p:last-child a:hover { text-decoration: underline; color: #fff; }
 
-/* footer */
-footer { background-color: var(--light-color); color: var(--text-color); font-size: 14px; }
-footer a:any-link { color: var(--brand-primary); }
-footer h3 { color: var(--brand-primary); font-size: 16px; font-weight: 600; }
+/* tiles (Keep up with Servus, Let's get started): centred image, title, copy, blue pill button */
+main .section.tiles .cards > ul { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+main .section.tiles .cards > ul > li { text-align: center; padding: 24px 20px; display: flex; flex-direction: column; }
+main .section.tiles .cards .cards-card-image { display: flex; justify-content: center; }
+main .section.tiles .cards .cards-card-image img { width: 120px; height: 120px; aspect-ratio: 1; object-fit: contain; border-radius: 0; }
+main .section.tiles .cards .cards-card-body { display: flex; flex-direction: column; flex: 1; }
+main .section.tiles .cards .cards-card-body h3 { font-size: 22px; }
+main .section.tiles .cards .cards-card-body p { text-align: left; }
+main .section.tiles .cards .cards-card-body p:last-child { margin-top: auto; text-align: center; padding-top: 16px; }
+main .section.tiles .cards .cards-card-body p:last-child a:any-link {
+  display: inline-block; background: var(--brand-primary); color: #fff; border-radius: 50px; padding: 15px 30px; line-height: 1; transition: .25s ease;
+}
+main .section.tiles .cards .cards-card-body p:last-child a:hover { background: var(--brand-primary-hover); color: #fff; }
+
+/* header (servuscustom.css): white, 2px #eee rule, 20px regular blue labels, green underline on active, Sign In pill */
+header .nav-wrapper { background-color: #fff; border-bottom: 2px solid #eee; }
+header nav { color: var(--brand-primary); font-family: var(--body-font-family); max-width: 1280px; }
+header nav a:any-link { color: var(--brand-primary); }
+header nav .nav-brand img { max-height: 55px; width: auto; max-width: 170px; }
+header nav .nav-sections a, header nav .nav-sections > ul > li { text-transform: none; font-weight: 400; font-size: 20px; color: var(--brand-primary); }
+header nav .nav-sections > ul > li { border-bottom: 2px solid transparent; }
+header nav .nav-sections > ul > li:hover, header nav .nav-sections > ul > li[aria-expanded='true'] { border-bottom-color: var(--brand-green); }
+header nav .nav-sections ul > li > ul { background: var(--brand-primary); border-radius: 10px; padding: 16px 24px; }
+header nav .nav-sections ul > li > ul a:any-link { color: #ebf4f9; text-transform: none; font-weight: 400; font-size: 16px; padding: 8px 16px; border-radius: 5px; display: block; }
+header nav .nav-sections ul > li > ul a:hover { background-color: rgb(0 0 0 / 20%); color: #ebf4f9; }
+header nav .nav-tools a:any-link { font-size: 11.5px; text-transform: uppercase; font-weight: 700; color: var(--brand-gray); letter-spacing: 0; font-family: Helvetica, Arial, sans-serif; }
+header nav .nav-tools p:last-child a:any-link {
+  background-color: var(--brand-green); color: #fff; border-radius: 25px; padding: 13px 30px;
+  font-size: 18px; text-transform: none; font-weight: 400; display: inline-block; font-family: var(--body-font-family);
+}
+header nav .nav-tools p:last-child a:hover { background-color: var(--brand-green); color: #fff; }
+
+/* feature copy weights and padding (servuscustom.css) */
+main .columns > div > div:not(.columns-img-col) { padding: 40px; }
+main .section.dark .cards .cards-card-image img, main .section.feature .cards .cards-card-image img { margin-bottom: 30px; }
+main .section.dark .cards .cards-card-body h3 { text-align: center; }
+main .section.dark .cards .cards-card-body p:last-child a, main .section.tiles .cards .cards-card-body p:last-child a, main a.button { font-weight: 500; }
+
+/* footer: #f3f3f3 band, dark links, white social squares */
+footer { background-color: #f3f3f3; color: var(--brand-gray); font-size: 14px; padding-top: 30px; }
+footer a:any-link { color: #333; }
+footer h3 { color: var(--brand-gray); font-size: 18px; font-weight: 700; }
