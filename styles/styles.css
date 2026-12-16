@@ -463,3 +463,6 @@ main .columns img { border-radius: 20px; }
 main > div > h2, main .default-content-wrapper h2 { font-weight: 300; letter-spacing: .05em; text-align: center; color: var(--brand-primary); font-size: 24px; }
 main .section.feature .cards p, main .section.dark .cards p { font-size: 14px; line-height: 1.5; }
 main .section.feature .cards h3 { font-size: 20px; font-weight: 500; }
+/* v7.1: dark tiles show the label once, as a plain white link (matches servus.ca) */
+main .section.dark .cards .cards-card-body h3 a:any-link { color: #fff; font-weight: 400; font-size: 20px; text-decoration: none; }
+main .section.dark .cards .cards-card-body h3 a:hover { text-decoration: underline; }
