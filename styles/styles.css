@@ -323,3 +323,59 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+/* ===== PASTE THIS BLOCK AT THE BOTTOM of styles/styles.css ===== */
+/* Servus Credit Union demo theme - from servus.ca scrape, 2026-12-16. Demo use only. */
+:root {
+  --background-color: #fefefe;
+  --light-color: #f3f3f3;
+  --dark-color: #4e5859;
+  --text-color: #4e5859;
+  --link-color: #0072bc;
+  --link-hover-color: #005a96;
+  --brand-primary: #0072bc;
+  --brand-primary-dark: #005a96;
+  --brand-green: #71bf44;
+  --brand-teal: #278b92;
+  --body-font-family: roboto, roboto-fallback, arial, sans-serif;
+  --heading-font-family: roboto, roboto-fallback, arial, sans-serif;
+}
+body { background-color: var(--background-color); color: var(--text-color); }
+main h1, main h2, main h3 { color: var(--brand-teal); font-family: var(--heading-font-family); }
+main h1 { font-size: 40px; line-height: 1.15; }
+main h2 { font-size: 30px; text-align: center; }
+main .columns h2 { text-align: left; }
+
+/* header / nav */
+header .nav-wrapper { background-color: #ffffff; border-bottom: 1px solid #e3e3e3; }
+header nav, header nav a:any-link { color: var(--brand-teal); }
+header nav .nav-brand img { max-height: 40px; width: auto; }
+header nav .nav-tools strong a:any-link { background-color: var(--brand-primary); color: #ffffff; border-radius: 999px; padding: 8px 20px; }
+
+/* buttons: pills */
+main a.button:any-link, main button {
+  background-color: var(--brand-primary); color: #ffffff; border-radius: 999px;
+  border: 2px solid var(--brand-primary); font-family: var(--body-font-family);
+}
+main a.button:hover, main a.button:focus, main button:hover { background-color: var(--brand-primary-dark); border-color: var(--brand-primary-dark); }
+main a.button.secondary { background-color: transparent; color: var(--brand-primary); border: 2px solid var(--brand-primary); }
+
+/* hero */
+main .hero { min-height: 420px; }
+main .hero h1, main .hero p { color: #ffffff; max-width: 40ch; }
+main .hero::after { content: ''; position: absolute; inset: 0; background: rgb(0 40 70 / 55%); z-index: -1; }
+
+/* cards */
+main .cards > ul > li { border: none; border-radius: 16px; overflow: hidden; background: #ffffff; box-shadow: 0 2px 12px rgb(0 0 0 / 8%); }
+main .cards .cards-card-body h3 { color: var(--brand-teal); }
+
+/* sections */
+main .section.dark { background-color: var(--brand-primary); color: #ffffff; }
+main .section.dark h2, main .section.dark h3, main .section.dark p { color: #ffffff; }
+main .section.dark .cards > ul > li { background: rgb(255 255 255 / 10%); box-shadow: none; }
+main .section.dark a.button:any-link { background-color: #ffffff; color: var(--brand-primary); border-color: #ffffff; }
+
+/* footer */
+footer { background-color: #f3f3f3; color: var(--text-color); }
+footer .footer > div { background-color: #f3f3f3; }
+footer a:any-link { color: var(--brand-primary); }
+footer h3 { color: var(--brand-teal); font-size: 18px; }
